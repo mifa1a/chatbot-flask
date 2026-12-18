@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <main class="chat-app">
+        <header class="chat-header">
+            <div class="assistant-avatar" aria-hidden="true">AI</div>
+            <div>
+                <h1>Chat Assistant</h1>
+                <p><span class="status-dot" aria-hidden="true"></span> Online</p>
+            </div>
+        </header>
+
+        <section id="chatMessages" class="chat-messages" aria-label="Chat messages" aria-live="polite">
+            <article class="message message--assistant">
+                <div class="message-avatar" aria-hidden="true">AI</div>
+                <div class="message-content">
+                    <p>Hello! I'm your assistant. How can I help you today?</p>
+                    <time datetime="2026-12-17T09:00">Just now</time>
+                </div>
+            </article>
+        </section>
+
+        <form id="chatForm" class="chat-form">
+            <label class="sr-only" for="messageInput">Type your message</label>
+            <textarea id="messageInput" name="message" rows="1" placeholder="Type your message here..." required></textarea>
+            <button type="submit" aria-label="Send message">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M22 2 9.8 14.2M22 2l-7.8 20-4.4-7.8L2 9.8 22 2Z"/>
+                </svg>
+            </button>
+        </form>
+    </main>
+    <script src="{{ url_for('static', filename='chat.js') }}"></script>
+</body>
+</html>
